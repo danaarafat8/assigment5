@@ -1,0 +1,100 @@
+/* إعدادات عامة */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background-color: #f8fafc;
+  color: #1e293b;
+  padding: 40px 5%;
+}
+
+.gallery-header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.gallery-header h1 {
+  font-size: 2.2rem;
+  margin-bottom: 8px;
+}
+
+/* TODO 1: تخطيط شبكة المعرض */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-auto-rows: 250px;
+  grid-auto-flow: dense; /* لملء الفراغات الناتجة عن العناصر الكبيرة تلقائياً */
+  gap: 15px;
+}
+
+/* حاوية كل صورة */
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+}
+
+/* TODO 2: العناصر الممتدة */
+.wide {
+  grid-column: span 2;
+}
+
+.tall {
+  grid-row: span 2;
+}
+
+.featured {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+/* TODO 3: تنسيق الصور */
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+/* تأثير تكبير بسيط للصورة عند مرور الفأرة */
+.gallery-item:hover img {
+  transform: scale(1.08);
+}
+
+/* TODO 4: تأثير الطبقة العلوية (Overlay) */
+.overlay {
+  position: absolute;
+  inset: 0; /* يساوي top: 0; right: 0; bottom: 0; left: 0; */
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.2));
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  border-radius: 10px;
+  padding: 15px;
+  text-align: center;
+}
+
+.gallery-item:hover .overlay {
+  opacity: 1;
+}
+
+.overlay h3 {
+  font-size: 1.3rem;
+  transform: translateY(10px);
+  transition: transform 0.3s ease;
+}
+
+.gallery-item:hover .overlay h3 {
+  transform: translateY(0);
+}
